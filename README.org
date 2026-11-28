@@ -1,8 +1,8 @@
 #+author: Naoya Yamashita
 
-#+html: <p align="center"><img src="docs/assets/banner.png" alt="iceberg-theme.el: Well-designed, eye-friendly, dark blue color scheme" width="880"></p>
+#+html: <p align="center"><img src="docs/assets/banner.png" alt="iceberg-theme.el: Emacs port of cocopon&#x27;s iceberg.vim, a dark blue color theme" width="880"></p>
 
-#+html: <p align="center"><strong>Well-designed, eye-friendly, dark blue color scheme</strong></p>
+#+html: <p align="center"><strong>Emacs port of cocopon's iceberg.vim, a dark blue color theme</strong></p>
 
 #+html: <p align="center"><a href="https://github.com/conao3/iceberg-theme.el/actions/workflows/test.yml"><img src="https://github.com/conao3/iceberg-theme.el/actions/workflows/test.yml/badge.svg?branch=master" alt="CI"></a> <a href="https://elispore.conao3.com/?q=repo:conao3/iceberg-theme.el"><img src="https://img.shields.io/static/v1?label=elispore&amp;message=iceberg-theme.el&amp;color=c96442" alt="Elispore"></a> <a href="https://github.com/conao3/iceberg-theme.el/releases"><img src="https://img.shields.io/github/v/tag/conao3/iceberg-theme.el" alt="Latest tag"></a> <a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/iceberg-theme.el" alt="License"></a> <a href="iceberg-theme.el"><img src="https://img.shields.io/badge/Emacs-28.1%2B-7F5AB6" alt="Emacs 28.1+"></a> <a href="https://github.com/conao3/iceberg-theme.el/stargazers"><img src="https://img.shields.io/github/stars/conao3/iceberg-theme.el?style=flat" alt="GitHub stars"></a></p>
 
