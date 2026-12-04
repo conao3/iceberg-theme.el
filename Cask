@@ -7,6 +7,7 @@
 
 (development
  (depends-on "cort")
+ (depends-on "package-lint")
  (depends-on "go-mode")
  (depends-on "haskell-mode")
  (depends-on "rust-mode")

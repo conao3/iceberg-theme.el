@@ -36,8 +36,7 @@ This is an Emacs port of [[https://github.com/cocopon/iceberg.vim][iceberg.vim]]
 (leaf iceberg-theme
   :ensure t
   :config
-  (iceberg-theme-create-theme-file)
-  (load-theme 'solarized-iceberg-dark t))
+  (load-theme 'iceberg t))
 #+end_src
 
 ** Using use-package
@@ -46,19 +45,20 @@ This is an Emacs port of [[https://github.com/cocopon/iceberg.vim][iceberg.vim]]
 (use-package iceberg-theme
   :ensure t
   :config
-  (iceberg-theme-create-theme-file)
-  (load-theme 'solarized-iceberg-dark t))
+  (load-theme 'iceberg t))
 #+end_src
+
+The =iceberg= and =solarized-iceberg-dark= theme names share the same
+palette. Existing configurations that call =iceberg-theme-create-theme-file=
+still work.
 
 ** Manual installation
 
-Clone this repository and add it to your load path:
+Install =solarized-theme=, then clone this repository and add it to your theme load path:
 
 #+begin_src emacs-lisp
-(add-to-list 'load-path "/path/to/iceberg-theme.el")
-(require 'iceberg-theme)
-(iceberg-theme-create-theme-file)
-(load-theme 'solarized-iceberg-dark t)
+(add-to-list 'custom-theme-load-path "/path/to/iceberg-theme.el")
+(load-theme 'iceberg t)
 #+end_src
 
 * Contributing
@@ -88,10 +88,10 @@ Contributions are welcome. Please feel free to open issues or submit pull reques
 
 ** Testing
 
-Run the test suite with:
+Run the same lint and tests as CI with:
 
 #+begin_src shell
-make test
+make check
 #+end_src
 
 * License

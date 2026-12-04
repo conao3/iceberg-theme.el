@@ -1,4 +1,4 @@
-;;; iceberg-theme.el --- Well-designed, eye-friendly, dark blue color scheme  -*- lexical-binding: t; -*-
+;;; iceberg-theme.el --- Dark blue color theme  -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2020  Naoya Yamashita
 
@@ -23,93 +23,129 @@
 
 ;;; Commentary:
 
-;; Well-designed, eye-friendly, dark blue color scheme.
+;; Load the theme with (load-theme 'iceberg t).
+;; For a manual installation, add this directory to `custom-theme-load-path'.
 
-;; Sample configure
-
-;;   (leaf iceberg-theme
-;;     :ensure t
-;;     :config
-;;     (iceberg-theme-create-theme-file)
-;;     (load-theme 'solarized-iceberg-dark t))
-
-
 ;;; Code:
 
-(require 'solarized-theme)
+;;;###autoload
+(add-to-list 'custom-theme-load-path
+             (file-name-directory (or load-file-name buffer-file-name)))
+
+(defconst iceberg-theme--directory
+  (file-name-directory (or load-file-name buffer-file-name))
+  "Directory containing the bundled Iceberg theme.")
+
 
 (defgroup iceberg-theme nil
-  "Well-designed, eye-friendly, dark blue color scheme."
+  "Iceberg dark blue color theme."
   :prefix "iceberg-theme-"
-  :group 'tools
-  :link '(url-link :tag "Github" "https://github.com/conao3/iceberg-theme.el"))
+  :group 'faces
+  :link '(url-link :tag "GitHub" "https://github.com/conao3/iceberg-theme.el"))
 
 ;;;###autoload
 (defun iceberg-theme-create-theme-file ()
-  "Create iceberg-theme color theme using solarized API.
-
-Solarized pallete.
-
-brightest                                   darkest
-base03 base02 base01 base00 base0 base1 base2 base3
-
-yellow orange red magenta violet blue cyan green"
-  (solarized-create-theme-file-with-palette 'dark 'solarized-iceberg-dark
-    '("#161821" "#c6c8d1" "#e2a478" "#e27878" "#e27878" "#a093c7" "#b4be82" "#84a0c6" "#89b8c2" "#84a0c6")
-    '((custom-theme-set-faces
-       theme-name
-       `(default ((,class (:foreground ,base3 :background ,base03))))
-       `(vertical-border ((,class (:foreground ,base03))))
-       `(mode-line ((,class (:foreground ,base2 :background ,base02))))
-       `(mode-line-inactive ((,class (:foreground ,base0 :background ,base03))))
-
-       `(font-lock-comment-delimiter-face ((,class (:foreground "#6b7089"))))
-       `(font-lock-comment-face ((,class (:foreground "#6b7089"))))
-       `(font-lock-preprocessor-face ((,class (:foreground ,green)))) ; yellow
-       `(font-lock-type-face ((,class (:foreground ,cyan)))) ; yellow
-       `(font-lock-builtin-face ((,class (:foreground ,green)))) ; base0
-
-       `(diff-function ((,class (:foreground ,violet-1fg))))
-       `(diff-header ((,class (:foreground ,green))))
-       `(diff-hunk-header ((,class (:foreground ,green))))
-       `(diff-file-header ((,class (:background ,base03 :foreground ,green))))
-       `(diff-added ((,class (:background ,violet-1bg :foreground ,violet-1fg))))
-       `(diff-indicator-added ((t (:foreground ,violet))))
-       `(markdown-header-face ((,class (:foreground ,yellow))))
-       `(markdown-header-rule-face ((,class (:foreground ,green))))
-       `(markdown-markup-face ((,class (:inherit default))))
-       `(markdown-url-face ((,class (:foreground ,magenta))))
-       `(markdown-link-face ((,class (:foreground ,green :underline t))))
-       `(markdown-inline-code-face ((,class (:foreground ,cyan))))
-       `(markdown-pre-face ((,class (:foreground ,cyan))))
-       `(sh-quoted-exec ((,class (:foreground ,violet))))
-       `(haskell-type-face ((,class (:inherit default))))
-       `(haskell-constructor-face ((,class (:inherit default))))
-       `(haskell-operator-face ((,class (:foreground ,green))))
-       `(haskell-definition-face ((,class (:inherit default))))
-       `(web-mode-block-delimiter-face ((,class (:inherit default))))
-       `(web-mode-html-attr-value-face ((,class (:foreground ,cyan))))
-       `(web-mode-mode-type-face ((,class (:inherit default))))
-       `(web-mode-function-call-face ((,class (:inherit default))))
-       `(web-mode-keyword-face ((,class (:foreground ,green))))
-       `(web-mode-constant-face ((,class (:foreground ,cyan))))
-       `(web-mode-variable-name-face ((,class (:foreground ,cyan))))
-       `(web-mode-html-tag-bracket-face ((,class (:foreground ,green))))
-       `(org-verbatim ((,class (:foreground ,cyan))))
-       `(php-php-tag ((,class (:inherit default))))
-       `(php-constant ((,class (:inherit default))))
-       `(php-paamayim-nekudotayim ((,class (:foreground ,green))))
-       `(php-object-op ((,class (:foreground ,cyan))))
-       `(php-variable-name ((,class (:foreground ,cyan))))
-       `(php-variable-sigil ((,class (:foreground ,cyan))))))))
+  "Register the bundled Iceberg theme directory and return its theme file.
+This compatibility entry point allows existing configurations to continue
+calling `load-theme' with `solarized-iceberg-dark' afterwards."
+  (add-to-list 'custom-theme-load-path iceberg-theme--directory)
+  (expand-file-name "solarized-iceberg-dark-theme.el" iceberg-theme--directory))
 
 ;;;###autoload
 (define-obsolete-function-alias 'iceberg-theme-create-theme #'iceberg-theme-create-theme-file "28")
 
-(provide 'iceberg-theme)
+(require 'solarized)
 
-;; Local Variables:
-;; indent-tabs-mode: nil
-;; End:
+(defun iceberg-theme--set-faces (theme)
+  "Register the Iceberg palette and faces for THEME."
+  ;; Solarized 2.1 computes its palette using the current display.  Expand
+  ;; the macro when the theme loads so a batch build cannot bake in TTY colors.
+  ;; Register both sets of faces without enabling the theme, including
+  ;; with Solarized 2.1, which otherwise applies its faces while loading.
+  (let ((base-definition solarized-definition)
+        (solarized-definition nil))
+    (eval
+     `(solarized-with-color-variables-with-palette 'dark ',theme
+        '("#161821" "#c6c8d1"           ; darkest and lightest base colors
+          "#e2a478" "#e27878"           ; yellow and orange
+          "#e27878" "#a093c7"           ; red and magenta
+          "#b4be82" "#84a0c6"           ; violet and blue
+          "#89b8c2" "#84a0c6")          ; cyan and green
+        '((let ((custom--inhibit-theme-enable t))
+            (custom-theme-set-faces
+             theme-name
+             `(default ((,class (:foreground "#c6c8d1" :background "#161821"))))
+             `(vertical-border ((,class (:foreground "#424c68"))))
+             `(mode-line ((,class (:foreground "#c6c8d1" :background "#30364a"))))
+             `(mode-line-active ((,class (:inherit mode-line))))
+             `(mode-line-inactive ((,class (:foreground "#9aa1bb" :background "#20232f"))))
+             `(mode-line-buffer-id ((,class (:weight bold))))
+             `(line-number ((,class (:foreground "#858ba7" :background "#161821"))))
+             `(line-number-current-line
+              ((,class (:inherit line-number :foreground "#c6c8d1" :weight bold))))
+             `(tab-bar ((,class (:background "#20232f" :foreground "#9aa1bb"))))
+             `(tab-bar-tab ((,class (:background "#30364a" :foreground "#c6c8d1" :weight bold))))
+             `(tab-bar-tab-inactive ((,class (:inherit tab-bar))))
+             `(tab-bar-tab-highlight ((,class (:background "#424c68" :foreground "#c6c8d1"))))
+             `(region ((,class (:foreground "#c6c8d1" :background "#424c68" :extend t))))
+             `(shadow ((,class (:foreground "#858ba7"))))
+             `(completions-annotations ((,class (:foreground "#858ba7"))))
+             `(completions-highlight ((,class (:inherit region))))
+             `(completion-preview ((,class (:foreground "#858ba7"))))
+
+             `(font-lock-comment-delimiter-face ((,class (:inherit font-lock-comment-face))))
+             `(font-lock-comment-face ((,class (:foreground "#858ba7"))))
+             `(font-lock-preprocessor-face ((,class (:foreground ,green))))
+             `(font-lock-type-face ((,class (:foreground ,cyan))))
+             `(font-lock-builtin-face ((,class (:foreground ,green))))
+
+             `(diff-context ((,class (:foreground "#9aa1bb"))))
+             `(diff-function ((,class (:foreground ,violet-1fg))))
+             `(diff-header ((,class (:foreground ,green))))
+             `(diff-hunk-header ((,class (:foreground ,green))))
+             `(diff-file-header ((,class (:background "#161821" :foreground ,green))))
+             `(diff-added ((,class (:background ,violet-1bg :foreground ,violet-1fg))))
+             `(diff-indicator-added ((t (:foreground ,violet))))
+             `(markdown-header-face ((,class (:foreground ,yellow))))
+             `(markdown-header-rule-face ((,class (:foreground ,green))))
+             `(markdown-markup-face ((,class (:inherit default))))
+             `(markdown-url-face ((,class (:foreground ,magenta))))
+             `(markdown-link-face ((,class (:foreground ,green :underline t))))
+             `(markdown-inline-code-face ((,class (:foreground ,cyan))))
+             `(markdown-pre-face ((,class (:foreground ,cyan))))
+             `(sh-quoted-exec ((,class (:foreground ,violet))))
+             `(haskell-type-face ((,class (:inherit default))))
+             `(haskell-constructor-face ((,class (:inherit default))))
+             `(haskell-operator-face ((,class (:foreground ,green))))
+             `(haskell-definition-face ((,class (:inherit default))))
+             `(web-mode-block-delimiter-face ((,class (:inherit default))))
+             `(web-mode-html-attr-value-face ((,class (:foreground ,cyan))))
+             `(web-mode-mode-type-face ((,class (:inherit default))))
+             `(web-mode-function-call-face ((,class (:inherit default))))
+             `(web-mode-keyword-face ((,class (:foreground ,green))))
+             `(web-mode-constant-face ((,class (:foreground ,cyan))))
+             `(web-mode-variable-name-face ((,class (:foreground ,cyan))))
+             `(web-mode-html-tag-bracket-face ((,class (:foreground ,green))))
+             `(org-document-info-keyword ((,class (:foreground "#858ba7"))))
+             `(org-meta-line ((,class (:foreground "#858ba7"))))
+             `(org-document-title ((,class (:foreground "#c6c8d1" :weight bold))))
+             `(org-code ((,class (:foreground ,cyan))))
+             `(org-verbatim ((,class (:foreground ,cyan))))
+             `(php-php-tag ((,class (:inherit default))))
+             `(php-constant ((,class (:inherit default))))
+             `(php-paamayim-nekudotayim ((,class (:foreground ,green))))
+             `(php-object-op ((,class (:foreground ,cyan))))
+             `(php-variable-name ((,class (:foreground ,cyan))))
+             `(php-variable-sigil ((,class (:foreground ,cyan)))))
+            ,@base-definition)))
+     t)))
+
+(deftheme iceberg
+  "Iceberg, a dark blue color theme based on iceberg.vim.")
+
+(iceberg-theme--set-faces 'iceberg)
+
+(provide-theme 'iceberg)
+(provide 'iceberg-theme)
 
 ;;; iceberg-theme.el ends here
