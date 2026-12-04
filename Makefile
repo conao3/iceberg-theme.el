@@ -67,7 +67,7 @@ CHECKDOC := (progn \
 
 # The theme name follows Emacs' THEME-theme.el convention.
 PACKAGE_LINT := (setq \
-  package-user-dir (expand-file-name (format ".cask/%s/elpa" emacs-version)) \
+  package-user-dir (expand-file-name (format ".cask/%d.%d/elpa" emacs-major-version emacs-minor-version)) \
   package-lint-batch-fail-on-warnings t \
   package-lint--sane-prefixes \
   (rx (or (regexp package-lint--sane-prefixes) (seq string-start "iceberg" string-end))))
