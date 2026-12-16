@@ -6,7 +6,6 @@
 (package-file "iceberg-theme.el")
 
 (development
- (depends-on "cort")
  (depends-on "package-lint")
  (depends-on "go-mode")
  (depends-on "haskell-mode")

@@ -20,8 +20,9 @@ This is an Emacs port of [[https://github.com/cocopon/iceberg.vim][iceberg.vim]]
 
 - Dark blue color palette optimized for readability
 - Built on top of the solarized-theme framework
-- Extensive face customizations for major modes
-- Support for Markdown, Org mode, Haskell, PHP, and web development
+- Coordinated line, indicator, and word-level colors in Diff mode
+- Palette-matched completions, tab groups, Eglot hints, and modern Font Lock faces
+- Face customizations for Markdown, Org mode, Haskell, PHP, and web development
 
 * Requirements
 
@@ -83,7 +84,7 @@ Contributions are welcome. Please feel free to open issues or submit pull reques
    #+begin_src shell
    git clone https://github.com/conao3/iceberg-theme.el
    cd iceberg-theme.el
-   make
+   cask install
    #+end_src
 
 ** Testing
@@ -93,6 +94,16 @@ Run the same lint and tests as CI with:
 #+begin_src shell
 make check
 #+end_src
+
+If you already have a local checkout or installation of =solarized-theme=,
+run Checkdoc, strict byte compilation, and ERT without Cask or network access:
+
+#+begin_src shell
+make check SOLARIZED_DIR=/path/to/solarized-theme
+#+end_src
+
+This offline invocation omits the separate =package-lint= check, which
+is supplied by Cask in CI.
 
 * License
 

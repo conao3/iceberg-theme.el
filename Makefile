@@ -7,9 +7,20 @@ PACKAGE_NAME := iceberg-theme
 REPO_NAME    := iceberg-theme.el
 
 EMACS        ?= emacs
+SOLARIZED_DIR ?=
 ELS          := iceberg-theme.el solarized-iceberg-dark-theme.el
 
 GIT_HOOKS    := pre-commit
+
+# An existing Solarized checkout or installed package is enough for offline
+# byte compilation, Checkdoc, and ERT.  Cask also supplies package-lint.
+ifeq ($(strip $(SOLARIZED_DIR)),)
+DEPENDENCIES := .cask
+EMACS_RUN := cask exec $(EMACS)
+else
+EMACS_RUN := $(EMACS)
+DEPENDENCY_FLAGS := -L "$(SOLARIZED_DIR)"
+endif
 
 ##################################################
 
@@ -36,14 +47,14 @@ help:
 	$(info ========)
 	$(info   - make clean    # Clean compiled files)
 	$(info )
-	$(info This Makefile required `cask`)
+	$(info Use Cask, or pass SOLARIZED_DIR for offline checks.)
 	$(info See https://github.com/$(REPO_USER)/$(REPO_NAME)#contribution)
 	$(info )
 
 ##############################
 
-%.elc: %.el .cask
-	cask exec $(EMACS) -Q --batch -L . --eval '(setq byte-compile-error-on-warn t)' -f batch-byte-compile $<
+%.elc: %.el $(DEPENDENCIES)
+	$(EMACS_RUN) -Q --batch $(DEPENDENCY_FLAGS) -L . --eval '(setq byte-compile-error-on-warn t)' -f batch-byte-compile $<
 
 .cask: Cask
 	cask install
@@ -72,13 +83,16 @@ PACKAGE_LINT := (setq \
   package-lint--sane-prefixes \
   (rx (or (regexp package-lint--sane-prefixes) (seq string-start "iceberg" string-end))))
 
-lint: .cask
-	cask exec $(EMACS) -Q --batch -l checkdoc --eval '$(CHECKDOC)' $(ELS)
-	cask exec $(EMACS) -Q --batch -l package-lint --eval '$(PACKAGE_LINT)' \
+lint: $(DEPENDENCIES)
+	$(EMACS_RUN) -Q --batch -l checkdoc --eval '$(CHECKDOC)' $(ELS) $(PACKAGE_NAME)-tests.el
+ifeq ($(strip $(SOLARIZED_DIR)),)
+	$(EMACS_RUN) -Q --batch -l package-lint --eval '$(PACKAGE_LINT)' \
 	  -f package-lint-batch-and-exit $(PACKAGE_NAME).el
+endif
 
 test: build
-	cask exec $(EMACS) -Q --batch -L . -l $(PACKAGE_NAME)-tests.el -f cort-test-run
+	$(EMACS_RUN) -Q --batch $(DEPENDENCY_FLAGS) -L . \
+	  -l $(PACKAGE_NAME)-tests.el -f ert-run-tests-batch-and-exit
 
 check: lint test
 

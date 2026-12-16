@@ -87,25 +87,57 @@ calling `load-theme' with `solarized-iceberg-dark' afterwards."
              `(tab-bar-tab ((,class (:background "#30364a" :foreground "#c6c8d1" :weight bold))))
              `(tab-bar-tab-inactive ((,class (:inherit tab-bar))))
              `(tab-bar-tab-highlight ((,class (:background "#424c68" :foreground "#c6c8d1"))))
+             `(tab-bar-tab-group-current ((,class (:inherit tab-bar-tab :box nil))))
+             `(tab-bar-tab-group-inactive ((,class (:inherit tab-bar-tab-inactive))))
+             `(tab-bar-tab-ungrouped ((,class (:inherit tab-bar-tab-inactive))))
              `(region ((,class (:foreground "#c6c8d1" :background "#424c68" :extend t))))
              `(shadow ((,class (:foreground "#858ba7"))))
              `(completions-annotations ((,class (:foreground "#858ba7"))))
              `(completions-highlight ((,class (:inherit region))))
-             `(completion-preview ((,class (:foreground "#858ba7"))))
+             `(completions-group-title ((,class (:inherit shadow :weight bold))))
+             `(completion-preview ((,class (:inherit shadow))))
+             `(completion-preview-exact
+               ((,class (:inherit completion-preview-common :underline ,violet))
+                (t (:inherit completion-preview-common :underline t))))
+             `(completion-preview-highlight ((,class (:inherit region))))
+
+             `(eglot-highlight-symbol-face ((,class (:background "#30364a" :weight bold))))
+             `(eglot-inlay-hint-face ((,class (:inherit shadow :height 0.9))))
+             `(eglot-code-action-indicator-face ((,class (:foreground ,yellow :weight bold))))
 
              `(font-lock-comment-delimiter-face ((,class (:inherit font-lock-comment-face))))
              `(font-lock-comment-face ((,class (:foreground "#858ba7"))))
              `(font-lock-preprocessor-face ((,class (:foreground ,green))))
              `(font-lock-type-face ((,class (:foreground ,cyan))))
              `(font-lock-builtin-face ((,class (:foreground ,green))))
+             `(font-lock-escape-face ((,class (:foreground ,magenta))))
+             `(font-lock-operator-face ((,class (:foreground ,blue))))
+             `(font-lock-property-name-face ((,class (:foreground ,cyan))))
 
+             ;; Match each line, indicator, and refined span by hue.
+             ;; Iceberg's green accent is bound to Solarized's violet.
              `(diff-context ((,class (:foreground "#9aa1bb"))))
              `(diff-function ((,class (:foreground ,violet-1fg))))
              `(diff-header ((,class (:foreground ,green))))
              `(diff-hunk-header ((,class (:foreground ,green))))
              `(diff-file-header ((,class (:background "#161821" :foreground ,green))))
-             `(diff-added ((,class (:background ,violet-1bg :foreground ,violet-1fg))))
+             `(diff-added ((,class (:background "#283735" :foreground ,violet))))
+             `(diff-removed ((,class (:background "#3c2933" :foreground ,red))))
+             `(diff-changed ((,class (:background "#273449" :foreground ,blue))))
+             `(diff-refine-added
+               ((,class (:inherit diff-added :background "#374944"))
+                (t (:inherit diff-added :weight bold))))
+             `(diff-refine-removed
+               ((,class (:inherit diff-removed :background "#52353e"
+                         :foreground "#ed9e9e"))
+                (t (:inherit diff-removed :weight bold))))
+             `(diff-refine-changed
+               ((,class (:inherit diff-changed :background "#354767"
+                         :foreground "#a6bae0"))
+                (t (:inherit diff-changed :weight bold))))
              `(diff-indicator-added ((t (:foreground ,violet))))
+             `(diff-indicator-removed ((t (:foreground ,red))))
+             `(diff-indicator-changed ((t (:foreground ,blue))))
              `(markdown-header-face ((,class (:foreground ,yellow))))
              `(markdown-header-rule-face ((,class (:foreground ,green))))
              `(markdown-markup-face ((,class (:inherit default))))
