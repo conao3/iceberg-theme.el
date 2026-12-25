@@ -95,6 +95,28 @@
         (disable-theme theme))
       (delete-directory package-dir t))))
 
+(ert-deftest iceberg-theme-test-byte-compile-while-loading-init ()
+  (let* ((package-dir (make-temp-file "iceberg-theme-compile-" t))
+         (init-dir (make-temp-file "iceberg-theme-init-" t))
+         (theme-file (expand-file-name "solarized-iceberg-dark-theme.el"
+                                       package-dir))
+         (custom-theme-load-path nil)
+         (load-path (cons package-dir load-path))
+         (features (remq 'iceberg-theme features))
+         (init-file (expand-file-name "init.el" init-dir)))
+    (unwind-protect
+        (progn
+          (dolist (file '("iceberg-theme.el" "solarized-iceberg-dark-theme.el"))
+            (copy-file (expand-file-name file iceberg-theme-test--directory)
+                       (expand-file-name file package-dir)))
+          (with-temp-file init-file
+            (insert ";;; init.el  -*- lexical-binding: t; -*-\n")
+            (prin1 `(byte-compile-file ,theme-file) (current-buffer)))
+          (load init-file nil t)
+          (should (file-exists-p (concat theme-file "c"))))
+      (delete-directory package-dir t)
+      (delete-directory init-dir t))))
+
 (ert-deftest iceberg-theme-test-legacy-setup ()
   (let ((custom-theme-load-path (list iceberg-theme-test--directory)))
     ;; Reload from the checkout in case the autoload test used a copy.

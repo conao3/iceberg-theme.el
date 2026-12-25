@@ -26,7 +26,7 @@
 ;;; Code:
 
 (require 'iceberg-theme
-         (let ((file (or load-file-name buffer-file-name)))
+         (let ((file (macroexp-file-name)))
            (when file (expand-file-name "iceberg-theme" (file-name-directory file)))))
 
 (deftheme solarized-iceberg-dark
