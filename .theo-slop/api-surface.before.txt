@@ -1,0 +1,16 @@
+Base ab600238bc5d5d62f7f863f6251239aff0755b8b
+Package iceberg-theme 1.0.1 requires Emacs >= 28.1 and solarized-theme >= 2.1.0.
+Autoload initialization adds the package directory to custom-theme-load-path.
+
+Theme                  Provided feature
+iceberg                iceberg-theme
+solarized-iceberg-dark  solarized-iceberg-dark-theme
+
+Customization group iceberg-theme (parent faces, prefix iceberg-theme-)
+No package-defined public options, commands or new face definitions.
+
+(iceberg-theme-create-theme-file)
+  Autoloaded. Register the directory and return the absolute path to
+  solarized-iceberg-dark-theme.el.
+(iceberg-theme-create-theme)
+  Autoloaded obsolete alias since "28" for iceberg-theme-create-theme-file.

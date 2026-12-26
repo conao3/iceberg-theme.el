@@ -1,0 +1,20 @@
+{
+  "base": "ab600238bc5d5d62f7f863f6251239aff0755b8b",
+  "stage": 1,
+  "files": ["iceberg-theme.el", "solarized-iceberg-dark-theme.el", "iceberg-theme-tests.el", "Cask", "Makefile", "git-hooks/pre-commit"],
+  "findings": [
+    {
+      "id": "F1",
+      "category": "test isolation bug",
+      "locations": ["iceberg-theme-tests.el:91-96", "iceberg-theme.el:35-36", "iceberg-theme.el:51-52"],
+      "evidence": "Running package-autoloads alone leaves iceberg-theme--directory bound to the deleted package copy. The compatibility function returns an unreadable file."
+    },
+    {
+      "id": "F2",
+      "category": "duplicated logic",
+      "locations": ["iceberg-theme-tests.el:82-84", "iceberg-theme-tests.el:109-111"],
+      "evidence": "Two fixture setups enumerate and copy the same pair of theme sources into package-dir."
+    }
+  ],
+  "no_findings": ["unfailable tests", "redundant wrappers", "comments repeating code", "dead legacy paths", "slow fixed sleeps", "production bugs"]
+}

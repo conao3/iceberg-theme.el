@@ -1,0 +1,36 @@
+{
+  "base": "ab600238bc5d5d62f7f863f6251239aff0755b8b",
+  "environment": "Codex Cloud Debian 13 x86_64, Emacs 30.1, solarized-emacs v2.1.0",
+  "command": "make -B check EMACS=/tmp/ice-emacs/emacs SOLARIZED_DIR=/tmp/solarized",
+  "scope": "Forced byte compilation, Checkdoc and ERT. Offline target excludes Cask package-lint.",
+  "wall_seconds": [
+    1.20178282,
+    1.332700967,
+    1.178914714,
+    1.164301325,
+    1.019570858,
+    1.407224001,
+    1.076865054,
+    1.116746409,
+    1.116523291,
+    1.120685355
+  ],
+  "median_seconds": 1.1424933400000001,
+  "runs": 10,
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "tests_per_run": 7,
+  "passed": 70,
+  "unexpected": 0,
+  "observed_flakes": 0
+}
